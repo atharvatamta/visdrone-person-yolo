@@ -1,0 +1,44 @@
+%%bash
+mkdir -p repo
+cat > repo/README.md << 'EOF'
+# VisDrone Person YOLO (YOLOv8)
+
+Fine-tuning YOLOv8 on the person-only subset of the VisDrone detection dataset.
+Includes a quick sanity test and notes for training longer and exporting weights.
+
+## What’s here
+- `notebooks/visdrone_person_yolo.ipynb` — the Colab you used today
+- Instructions to train via Ultralytics HUB + Colab
+- Ignore lists for datasets, runs, and weights
+
+## Quick start
+1. Open the notebook in Colab.
+2. Follow the Setup cells to mount Drive and train.
+3. Use the sanity cell to test on a random val image.
+
+## Notes
+- Dataset and weights are **not** kept in Git to keep the repo small.
+- Trained weights are saved to Drive at: `/MyDrive/YOLO_runs/`.
+
+EOF
+
+cat > repo/.gitignore << 'EOF'
+# keep repo lightweight
+datasets/
+runs/
+**/runs/
+*.pt
+*.onnx
+*.engine
+*.zip
+*.tar
+*.mp4
+*.mov
+**/__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+EOF
+
+mkdir -p repo/notebooks
+# Save your current notebook into the repo folder
+cp "/content/*.ipynb" repo/notebooks/ 2>/dev/null || true
